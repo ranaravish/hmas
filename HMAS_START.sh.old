@@ -1,0 +1,84 @@
+#!/bin/bash
+
+# ============================================================
+# PROJECT : HMAS
+# FILE    : HMAS_START.sh
+# PURPOSE : Start HMAS services in separate terminal tabs
+# ============================================================
+
+BASE="/home/ravish/Projects/HMAS"
+
+TERMINAL_ARGS=()
+FIRST_TAB=1
+
+add_server() {
+    local NAME="$1"
+    local DIR="$2"
+    local FILE="$3"
+    local ENTRY="$DIR/$FILE"
+
+    echo "Checking $NAME..."
+
+    if [ ! -f "$ENTRY" ]; then
+        echo "ERROR: $ENTRY not found."
+        return
+    fi
+
+    if pgrep -f "node $ENTRY" > /dev/null; then
+        echo "$NAME is already running. Skipping."
+        return
+    fi
+
+    echo "Preparing tab: $NAME"
+
+    if [ "$FIRST_TAB" -eq 1 ]; then
+        TERMINAL_ARGS+=(--window)
+        FIRST_TAB=0
+    else
+        TERMINAL_ARGS+=(--tab)
+    fi
+
+    TERMINAL_ARGS+=(
+        --title="$NAME"
+        --working-directory="$DIR"
+        --
+        bash -lc "node '$FILE'; echo; echo '$NAME stopped.'; read -r -p 'Press Enter to close this tab...'"
+    )
+}
+
+echo
+echo "======================================"
+echo "       HMAS STARTUP MANAGER"
+echo "======================================"
+
+add_server "HMAS Gateway" \
+    "$BASE/gateway" \
+    "gateway.js"
+
+add_server "School Server" \
+    "$BASE/servers/School" \
+    "school_server_3002.js"
+
+add_server "DAV HZBG Server" \
+    "$BASE/servers/school_dav_hzbg" \
+    "dav_hzb_server_3004.js"
+
+if [ "${#TERMINAL_ARGS[@]}" -gt 0 ]; then
+    gnome-terminal "${TERMINAL_ARGS[@]}"
+else
+    echo "No new servers to start."
+fi
+
+echo
+echo "======================================"
+echo "HMAS startup commands dispatched."
+echo "======================================"
+
+if systemctl is-active --quiet cloudflared; then
+    echo "Cloudflare Tunnel: ACTIVE"
+else
+    echo "Cloudflare Tunnel: NOT ACTIVE"
+    echo "No new tunnel process started."
+fi
+
+echo

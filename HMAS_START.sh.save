@@ -1,0 +1,87 @@
+
+#!/bin/bash
+
+# ============================================================
+# PROJECT  : HMAS
+# FILE     : HMAS_START.sh
+# VERSION  : 2.0
+# PURPOSE  : HMAS Multi-Tab Startup Manager
+# ============================================================
+
+BASE_DIR="/home/ravish/Projects/HMAS"
+
+start_tab() {
+    local TITLE="$1"
+    local SERVER_DIR="$2"
+    local SERVER_FILE="$3"
+
+    gnome-terminal \
+        --tab \
+        --title="$TITLE" \
+        --working-directory="$SERVER_DIR" \
+        -- bash -lc "
+            echo '======================================'
+            echo ' $TITLE'
+            echo '======================================'
+            node '$SERVER_FILE'
+            echo
+            echo '$TITLE has stopped.'
+            read -p 'Press Enter to close this tab...'
+        "
+}
+
+echo "======================================"
+echo "       HMAS STARTUP MANAGER"
+echo "======================================"
+
+# Check GNOME Terminal
+if ! command -v gnome-terminal >/dev/null 2>&1; then
+    echo "ERROR: GNOME Terminal not found."
+    exit 1
+fi
+
+# Check project directory
+if [ ! -d "$BASE_DIR" ]; then
+    echo "ERROR: HMAS directory not found."
+    exit 1
+fi
+
+# Start all services in one GNOME Terminal window
+gnome-terminal \
+    --window \
+    --title="HMAS Gateway" \
+    --working-directory="$BASE_DIR/gateway" \
+    -- bash -lc "
+        echo '======================================'
+        echo ' HMAS GATEWAY'
+        echo '======================================'
+        node gateway.js
+        echo
+        echo 'Gateway has stopped.'
+        read -p 'Press Enter to close this tab...'
+    "
+
+sleep 2
+
+start_tab \
+    "School Server" \
+    "$BASE_DIR/servers/School" \
+    "school_server_3002.js"
+
+sleep 2
+
+start_tab \
+    "DAV HZBG Server" \
+    "$BASE_DIR/servers/school_dav_hzbg" \
+    "dav_hzb_server_3004.js"
+
+echo
+echo "HMAS startup commands dispatched."
+
+if systemctl is-active --quiet cloudflared; then
+    echo "Cloudflare Tunnel: ACTIVE"
+else
+    echo "Cloudflare Tunnel: NOT ACTIVE"
+fi
+
+echo "======================================"

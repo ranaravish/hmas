@@ -1,0 +1,36 @@
+{
+    "id": "DAV_004",
+    "name": "school_Saket_DAV",
+    "description": "DAV  WhatsApp Automation Server",
+    "url": "http://localhost:3004/send",
+    "apiKey": "DAV1_OR5JDZSGU4JXSD2C",
+
+    "enabled": true,
+
+    "maintenanceMode": false,
+
+    "rateLimit": {
+        "requests": 50,
+        "windowSeconds": 60
+    },
+
+    "dailyQuota": {
+        "limit": 200
+    },
+
+    "services": {
+        "send": true,
+        "parser": false,
+        "image": false,
+        "pdf": false,
+        "voice": false,
+        "location": false,
+        "scheduler": false,
+        "webhook": false,
+        "aiReply": false
+    },
+
+    "override": {
+    
+}
+}

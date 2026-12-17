@@ -1,17 +1,20 @@
-# Dependencies
+# PROJECT       : HMAS - AMAS
+# FILE          : .gitignore
+# VERSION       : 1.0.0
+# AUTHOR        : Rana Ravish + Jarvis
+# CREATED DATE  : 2026-12-17
+# MODIFIED DATE : 2026-12-17
+# PURPOSE       : Exclude runtime and sensitive files from Git
+
 node_modules/
-
-# WhatsApp Session
-session/
-
-# Logs
+sessions/
+pairing_test_session/
 logs/
+data/
 
-# Environment
+config/auth_numbers.json
+config/api_keys.json
+
 .env
-
-# Windows
-Thumbs.db
-
-# macOS
-.DS_Store
+.env.*
+*.log

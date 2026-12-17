@@ -1,21 +1,26 @@
 {
-    "id": "A001",
-    "name": "AMAS",
-    "description": "AMAS WhatsApp Automation Server",
-    "url": "http://localhost:3001/send",
-    "apiKey": "AMAS_8K4P7X2L9Q5M1R6N",
+   "id": "SSVM_003",
+    "name": "school_Saket_SSVM_Test",
+    "description": "Saket_SSVM_School_WhatsApp Automation Server",
+    "url": "http://localhost:3003/send",
+    "apiKey": "SCHOOL1_T2HKTN40BIN92858",
+
     "enabled": true,
+
     "maintenanceMode": false,
+
     "rateLimit": {
-        "requests": 100,
+        "requests": 50,
         "windowSeconds": 60
     },
+
     "dailyQuota": {
-        "limit": 1000
+        "limit": 200
     },
+
     "services": {
         "send": true,
-        "parser": true,
+        "parser": false,
         "image": false,
         "pdf": false,
         "voice": false,
@@ -24,9 +29,8 @@
         "webhook": false,
         "aiReply": false
     },
+
     "override": {
-        "send": {
-            "allowGroup": true
-        }
-    }
+    
+}
 }

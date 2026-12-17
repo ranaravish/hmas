@@ -1,21 +1,83 @@
+
+/******************************************************************
+ * PROJECT       : HMAS
+ * FILE          : whatsapp.js
+ * VERSION       : 2.0.0
+ * AUTHOR        : Rana Ravish + Jarvis
+ * CREATED DATE  : Original file date
+ * MODIFIED DATE : 2026-12-17
+ * PURPOSE       : School WhatsApp Gateway with AMAS Pairing Code
+ *                 Authentication
+ ******************************************************************/
+
 const { parseMessage } = require("./parser");
 const { processAttachment } = require("./attachment");
+
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
-let sock;
+const {
+    default: makeWASocket,
+    useMultiFileAuthState,
+    DisconnectReason
+} = require("@whiskeysockets/baileys");
+
+const P = require("pino");
+
+//-------------------------------------------------------
+// AUTHENTICATION CONFIGURATION
+//-------------------------------------------------------
+
+const SERVER_ID = "SCHOOL";
+const TARGET_NUMBER = "919835313220";
+
+const AMAS_URL = "http://127.0.0.1:3001";
+
+const MAX_ATTEMPTS = 10;
+
+const PAIRING_RETRY_DELAY = 60000;
+const RECONNECT_DELAY = 5000;
+
+const SESSION_DIR = path.join(__dirname, "session");
+
+const AUTH_REQUEST_ID = crypto.randomUUID();
+
+//-------------------------------------------------------
+// GLOBAL STATE
+//-------------------------------------------------------
+
+let sock = null;
 let connectedNumber = "-";
 
+let groupCache = {};
+
+let pairingAttempt = 0;
+let pairingInProgress = false;
+let pairingCodeIssued = false;
+
+let authenticationCompleted = false;
+let authenticationCancelled = false;
+let successNotificationInProgress = false;
+
+let pairingTimer = null;
+let reconnectTimer = null;
+
+let startInProgress = false;
+
 //-------------------------------------------------------
-// WhatsApp Log File
+// WHATSAPP LOG FILE
 //-------------------------------------------------------
 
-const whatsappLogFile =
-    path.join(__dirname, "WhatsApp_Log.txt");
+const whatsappLogFile = path.join(
+    __dirname,
+    "WhatsApp_Log.txt"
+);
 
 //-------------------------------------------------------
-// Write WhatsApp Log
+// WRITE WHATSAPP LOG
 //-------------------------------------------------------
+
 function writeWhatsAppLog(
     direction,
     mode,
@@ -24,43 +86,24 @@ function writeWhatsAppLog(
     receiver,
     messageId,
     attachment = null,
-    parseResult =null
-)
+    parseResult = null
+) {
 
-{
-/*console.log("\n========== LOG PARAMETERS ==========");
-console.log("direction :", direction);
-console.log("mode      :", mode);
-console.log("type      :", type);
-console.log("sender    :", sender);
-console.log("receiver  :", receiver);
-console.log("messageId :", messageId);
-console.log("attachment:", attachment);
-console.log("====================================\n");*/
-    //---------------------------------------------------
-    // Create Log File If Not Exists
-    //---------------------------------------------------
+    if (!fs.existsSync(whatsappLogFile)) {
 
-    if (!fs.existsSync(whatsappLogFile))
-{
-    const header =
-        "Timestamp\t\t   Way\t\tMode\t\tType\t\tSender\t\t\tReceiver\t\tMessageID\t\tAttachment\tParse\n";
+        const header =
+            "Timestamp\t\tWay\t\tMode\t\tType\t\tSender\t\tReceiver\t\tMessageID\t\tAttachment\tParse\n";
 
-    fs.writeFileSync(
-        whatsappLogFile,
-        header,
-        "utf8"
-    );
-}
+        fs.writeFileSync(
+            whatsappLogFile,
+            header,
+            "utf8"
+        );
+    }
 
-    //---------------------------------------------------
-    // Timestamp
-    //---------------------------------------------------
+    const now = new Date();
 
-   const now = new Date();
-
-const timestamp =
-    now.toLocaleString("en-IN", {
+    const timestamp = now.toLocaleString("en-IN", {
         timeZone: "Asia/Kolkata",
         year: "numeric",
         month: "2-digit",
@@ -70,79 +113,49 @@ const timestamp =
         second: "2-digit",
         hour12: false
     }).replace(",", "");
-    //---------------------------------------------------
-    // Attachment Information
-    //---------------------------------------------------
 
     let attachmentInfo = "-";
 
-    if (attachment)
-    {
+    if (attachment) {
 
         attachmentInfo =
             `${attachment.filename || "-"} | ` +
             `${attachment.mimeType || "-"} | ` +
             `${attachment.size || 0}`;
-
     }
 
-    //---------------------------------------------------
-    // Log Entry
-    //---------------------------------------------------
-
-    const logEntry =
-[
-    timestamp,
-    direction,
-    mode,
-    type,
-    sender || "-",
-    receiver || "-",
-    messageId || "-",
-    attachmentInfo,
-    parseResult?.success === true
-        ? "SUCCESS"
-        : parseResult?.success === false
-            ? "FAILED"
-            : "-"
-].join("\t    ") + "\n";
-    //---------------------------------------------------
-    // Append Log
-    //---------------------------------------------------
+    const logEntry = [
+        timestamp,
+        direction,
+        mode,
+        type,
+        sender || "-",
+        receiver || "-",
+        messageId || "-",
+        attachmentInfo,
+        parseResult?.success === true
+            ? "SUCCESS"
+            : parseResult?.success === false
+                ? "FAILED"
+                : "-"
+    ].join("\t") + "\n";
 
     fs.appendFileSync(
-    whatsappLogFile,
-    logEntry,
-    "utf8"
-);
-
+        whatsappLogFile,
+        logEntry,
+        "utf8"
+    );
 }
 
- //-------------------------------------------------------
-// WhatsApp Group Cache
+//-------------------------------------------------------
+// LOAD WHATSAPP GROUP CACHE
 //-------------------------------------------------------
 
-let groupCache = {};
+async function loadGroupCache() {
 
-const {
-    default: makeWASocket,
-    useMultiFileAuthState
-} = require("@whiskeysockets/baileys");
-
-const P = require("pino");
-
-const {
-    DisconnectReason
-} = require("@whiskeysockets/baileys");
-
-const qrcode = require("qrcode-terminal");
-
-/******************************************************************
- * Load WhatsApp Group Cache
- ******************************************************************/
-
-async function loadGroupCache()
-{
+    if (!sock || !sock.user) {
+        throw new Error("WhatsApp socket is not connected.");
+    }
 
     const groups = await sock.groupFetchAllParticipating();
 
@@ -157,309 +170,580 @@ async function loadGroupCache()
     });
 
     console.log(
-        `✅ Group Cache Loaded (${Object.keys(groupCache).length} Groups)\n`
+        `Group Cache Loaded (${Object.keys(groupCache).length} Groups)`
     );
-
 }
 
-/******************************************************************
- * Start WhatsApp
- ******************************************************************/
+//-------------------------------------------------------
+// AMAS API COMMUNICATION
+//-------------------------------------------------------
 
-async function startWhatsApp()
-{
+async function sendToAMAS(endpoint, payload) {
 
-    const { state, saveCreds } =
-        await useMultiFileAuthState("session");
+    const response = await fetch(
+        `${AMAS_URL}${endpoint}`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(15000)
+        }
+    );
 
-    sock = makeWASocket({
+    const result = await response.json().catch(() => ({}));
 
-        auth: state,
+    if (!response.ok || result.success !== true) {
 
-        logger: P({
-            level: "silent"
-        }),
+        throw new Error(
+            result.error ||
+            result.message ||
+            `AMAS HTTP Error: ${response.status}`
+        );
+    }
 
-        printQRInTerminal: false
+    return result;
+}
 
-    });
+//-------------------------------------------------------
+// REQUEST PAIRING CODE
+//-------------------------------------------------------
 
-    //-------------------------------------------------------
-    // Connection Update
-    //-------------------------------------------------------
+async function requestPairingCode(socket, state) {
 
-    sock.ev.on(
-        "connection.update",
-        async ({
-            connection,
-            qr,
-            lastDisconnect
-        }) => {
+    if (
+        authenticationCompleted ||
+        authenticationCancelled ||
+        state.creds.registered ||
+        pairingInProgress ||
+        pairingCodeIssued
+    ) {
+        return;
+    }
 
-            //---------------------------------------------------
-            // QR Code
-            //---------------------------------------------------
+    if (pairingAttempt >= MAX_ATTEMPTS) {
 
-            if (qr)
-            {
+        await cancelAuthentication(
+            "Maximum pairing attempts reached."
+        );
 
-                console.log( "\n📱 Scan this QR Code\n" );
+        return;
+    }
 
-                qrcode.generate(
-                    qr,
-                    {
-                        small: true
-                    }
+    pairingInProgress = true;
+    pairingAttempt++;
+
+    console.log(
+        `\nPairing Attempt: ${pairingAttempt}/${MAX_ATTEMPTS}`
+    );
+
+    try {
+
+        //---------------------------------------------------
+        // GENERATE PAIRING CODE
+        //---------------------------------------------------
+
+        const pairingCode =
+            await socket.requestPairingCode(TARGET_NUMBER);
+
+        if (
+            typeof pairingCode !== "string" ||
+            !/^[A-Z0-9]{8}$/.test(pairingCode)
+        ) {
+            throw new Error("Invalid pairing code generated.");
+        }
+
+        //---------------------------------------------------
+        // SEND CODE TO AMAS
+        //---------------------------------------------------
+
+        const payload = {
+            serverId: SERVER_ID,
+            requestId: AUTH_REQUEST_ID,
+            targetNumber: TARGET_NUMBER,
+            pairingCode,
+            attempt: pairingAttempt
+        };
+
+        await sendToAMAS(
+            "/auth/request",
+            payload
+        );
+
+        pairingCodeIssued = true;
+
+        console.log(
+            `Pairing code successfully delivered to AMAS. Attempt: ${pairingAttempt}`
+        );
+
+        //---------------------------------------------------
+        // WAIT FOR AUTHENTICATION
+        //---------------------------------------------------
+
+        clearTimeout(pairingTimer);
+
+        pairingTimer = setTimeout(() => {
+
+            if (
+                !authenticationCompleted &&
+                !authenticationCancelled &&
+                sock === socket
+            ) {
+
+                console.log(
+                    "\nPairing attempt timed out. Reconnecting..."
                 );
 
+                pairingCodeIssued = false;
+
+                try {
+                    socket.end(
+                        new Error("Pairing attempt timeout")
+                    );
+                } catch (err) {
+                    console.error(
+                        "Socket close error:",
+                        err.message
+                    );
+                }
             }
 
-            //---------------------------------------------------
-            // WhatsApp Connected
-            //---------------------------------------------------
+        }, PAIRING_RETRY_DELAY);
 
-            if (connection === "open")
+    } catch (err) {
+
+        console.error("Pairing request failed:");
+        console.error("Error name:", err.name);
+        console.error("Error message:", err.message);
+        console.error("Error stack:", err.stack);
+        console.error("Target number length:", String(TARGET_NUMBER).length);
+
+        pairingCodeIssued = false;
+
+        if (sock === socket) {
+
+            try {
+                socket.end(
+                    new Error("Pairing request failed")
+                );
+            } catch (_) {}
+
+        }
+
+    } finally {
+
+        pairingInProgress = false;
+
+    }
+}
+
+//-------------------------------------------------------
+// REPORT AUTHENTICATION SUCCESS TO AMAS
+//-------------------------------------------------------
+
+async function notifyAuthenticationSuccess() {
+
+    if (
+        authenticationCompleted ||
+        successNotificationInProgress
+    ) {
+        return;
+    }
+
+    successNotificationInProgress = true;
+
+    try {
+
+        await sendToAMAS(
+            "/auth/success",
             {
+                requestId: AUTH_REQUEST_ID
+            }
+        );
 
-                 //-------------------------------------------------------
-                // Connected WhatsApp Number
-                //-------------------------------------------------------
+        authenticationCompleted = true;
 
-             connectedNumber =
-                sock.user?.id?.split(":")[0] || "-";
-                console.log("\n✅ WhatsApp Connected Successfully:",connectedNumber);
-                //console.log(
-                //"WhatsApp Number :",
-                //connectedNumber
-               // );
-               await loadGroupCache();
+        clearTimeout(pairingTimer);
 
-               /* console.log(
-                    "Groups Cached :",
-                    Object.keys(groupCache).length
-                );
-                    
-                console.log(
-                    "\n========== GROUPS ==========\n"
-                );
+        console.log(
+            "Authentication success reported to AMAS."
+        );
 
-                Object.keys(groupCache).forEach(
-                    (groupName) => {
+    } catch (err) {
 
-                        console.log(
-                            groupName +
-                            " ==> " +
-                            groupCache[groupName]
+        console.error(
+            "AMAS success notification failed:",
+            err.message
+        );
+
+    } finally {
+
+        successNotificationInProgress = false;
+
+    }
+}
+
+//-------------------------------------------------------
+// CANCEL AUTHENTICATION
+//-------------------------------------------------------
+
+async function cancelAuthentication(reason) {
+
+    if (
+        authenticationCancelled ||
+        authenticationCompleted
+    ) {
+        return;
+    }
+
+    authenticationCancelled = true;
+
+    clearTimeout(pairingTimer);
+    clearTimeout(reconnectTimer);
+
+    console.log(
+        "\nAuthentication cancelled:",
+        reason
+    );
+
+    try {
+
+        await sendToAMAS(
+            "/auth/cancel",
+            {
+                requestId: AUTH_REQUEST_ID
+            }
+        );
+
+        console.log(
+            "Authentication cancellation reported to AMAS."
+        );
+
+    } catch (err) {
+
+        console.error(
+            "AMAS cancellation notification failed:",
+            err.message
+        );
+
+    }
+}
+
+//-------------------------------------------------------
+// START WHATSAPP
+//-------------------------------------------------------
+
+async function startWhatsApp() {
+
+    if (
+        startInProgress ||
+        authenticationCancelled
+    ) {
+        return;
+    }
+
+    startInProgress = true;
+
+    try {
+
+        const { state, saveCreds } =
+            await useMultiFileAuthState(SESSION_DIR);
+
+        sock = makeWASocket({
+
+            auth: state,
+
+            logger: P({
+                level: "silent"
+            }),
+
+            printQRInTerminal: false,
+
+            browser: [
+                "HMAS SCHOOL",
+                "Chrome",
+                "1.0.0"
+            ]
+
+        });
+
+        const currentSocket = sock;
+
+        //---------------------------------------------------
+        // CONNECTION UPDATE
+        //---------------------------------------------------
+
+        currentSocket.ev.on(
+            "connection.update",
+            async ({
+                connection,
+                qr,
+                lastDisconnect
+            }) => {
+
+                //---------------------------------------------------
+                // PAIRING CODE READINESS
+                //---------------------------------------------------
+
+                if (
+                    qr &&
+                    !state.creds.registered &&
+                    !authenticationCompleted &&
+                    !authenticationCancelled
+                ) {
+
+                    /*
+                     * Baileys QR event is used only as a
+                     * handshake-readiness signal.
+                     *
+                     * QR is never displayed or scanned.
+                     */
+
+                    await requestPairingCode(
+                        currentSocket,
+                        state
+                    );
+                }
+
+                //---------------------------------------------------
+                // WHATSAPP CONNECTED
+                //---------------------------------------------------
+
+                if (connection === "open") {
+
+                    clearTimeout(pairingTimer);
+
+                    connectedNumber =
+                        currentSocket.user?.id?.split(":")[0] || "-";
+
+                    console.log(
+                        "\nWhatsApp Connected Successfully:",
+                        connectedNumber
+                    );
+
+                    await notifyAuthenticationSuccess();
+
+                    try {
+
+                        await loadGroupCache();
+
+                    } catch (err) {
+
+                        console.error(
+                            "Group cache loading failed:",
+                            err.message
                         );
 
                     }
-                );
 
-                console.log(
-                    "\n============================\n"
-                );*/
+                    //---------------------------------------------------
+                    // STARTUP TEST MESSAGE
+                    //---------------------------------------------------
 
-                //---------------------------------------------------
-                // Startup Test Message
-                //---------------------------------------------------
+                    try {
 
-                await sock.sendMessage(
+                        await currentSocket.sendMessage(
+                            "120363426678265149@g.us",
+                            {
+                                text:
+                                    `🚀 Captain...HMIT Server Started.\nDate: ${new Date().toLocaleString()}`
+                            }
+                        );
 
-                    "120363426678265149@g.us",
+                        console.log(
+                            "Startup test message sent successfully."
+                        );
 
-                    {
-                        text:
-                            `🚀 Captain...HMIT Server Started. \n Date : ${new Date().toLocaleString()}`
+                    } catch (err) {
+
+                        console.error(
+                            "Startup test message failed:",
+                            err.message
+                        );
+
                     }
 
-                );
+                }
 
-                console.log(
-                    "✅ Test Message Sent Successfully.\n"
-                );
+                //---------------------------------------------------
+                // WHATSAPP DISCONNECTED
+                //---------------------------------------------------
 
-            }
+                if (connection === "close") {
 
-            //---------------------------------------------------
-            // WhatsApp Disconnected
-            //---------------------------------------------------
+                    clearTimeout(pairingTimer);
 
-            if (connection === "close")
-            {
+                    const statusCode =
+                        lastDisconnect?.error?.output?.statusCode;
 
-                const shouldReconnect =
-                    lastDisconnect?.error?.output?.statusCode !==
-                    DisconnectReason.loggedOut;
-
-                console.log(
-                    "\n❌ WhatsApp Disconnected."
-                );
-
-                console.dir(
-                    lastDisconnect,
-                    {
-                        depth: null
-                    }
-                );
-
-                if (shouldReconnect)
-                {
+                    const shouldReconnect =
+                        statusCode !== DisconnectReason.loggedOut;
 
                     console.log(
-                        "\n🔄 Restarting WhatsApp...\n"
+                        "\nWhatsApp Disconnected."
                     );
 
-                    startWhatsApp();
+                    console.log(
+                        "Disconnect status:",
+                        statusCode || "Unknown"
+                    );
+
+                    if (
+                        shouldReconnect &&
+                        !authenticationCancelled
+                    ) {
+
+                        if (
+                            !authenticationCompleted &&
+                            !state.creds.registered &&
+                            pairingAttempt >= MAX_ATTEMPTS
+                        ) {
+
+                            await cancelAuthentication(
+                                "Maximum pairing attempts reached."
+                            );
+
+                            return;
+                        }
+
+                        console.log(
+                            `Reconnecting in ${RECONNECT_DELAY / 1000} seconds...`
+                        );
+
+                        clearTimeout(reconnectTimer);
+
+                        reconnectTimer = setTimeout(() => {
+
+                            startInProgress = false;
+                            pairingCodeIssued = false;
+
+                            startWhatsApp();
+
+                        }, RECONNECT_DELAY);
+
+                    } else if (
+                        statusCode === DisconnectReason.loggedOut
+                    ) {
+
+                        console.error(
+                            "WhatsApp session logged out. Manual intervention required."
+                        );
+
+                    }
 
                 }
 
             }
+        );
 
-        }
-    );
+        //-------------------------------------------------------
+        // CREDENTIALS UPDATE
+        //-------------------------------------------------------
 
-    //-------------------------------------------------------
-    // Credentials Update
-    //-------------------------------------------------------
+        currentSocket.ev.on(
+            "creds.update",
+            saveCreds
+        );
 
-    sock.ev.on(
-        "creds.update",
-        saveCreds
-    );
+        //-------------------------------------------------------
+        // INCOMING MESSAGES
+        //-------------------------------------------------------
 
-    //-------------------------------------------------------
-    // Incoming Messages
-    //-------------------------------------------------------
+        currentSocket.ev.on(
+            "messages.upsert",
+            async ({ messages }) => {
 
-    sock.ev.on(
-        "messages.upsert",
-        async ({ messages }) => {
+                const msg = messages[0];
 
-            const msg = messages[0];
+                if (!msg || !msg.message) {
+                    return;
+                }
 
-            if (!msg.message)
-                return;
-            //---------------------------------------------------
-            // Ignore Own Messages
-            //---------------------------------------------------
+                //---------------------------------------------------
+                // IGNORE OWN MESSAGES
+                //---------------------------------------------------
 
-                if (msg.key.fromMe)
-                return;
+                if (msg.key.fromMe) {
+                    return;
+                }
 
-            const from =
-                msg.key.remoteJid;
+                const from = msg.key.remoteJid;
 
-                
-            const senderNumber =
-                (msg.key.participantAlt ||
-                msg.key.remoteJidAlt ||
-                msg.key.participant ||
-                msg.key.remoteJid ||
-                "-")
-                .replace("@s.whatsapp.net", "")
-                .replace("@lid", "");
-            
-            const isGroup =
-                from.endsWith("@g.us");
-            
-            const mode =
-                isGroup ? "GROUP" : "INDIV";
-            
-            const receiverNumber =
-                connectedNumber;
-            
-            const messageId =
-                msg.key.id || "-";
+                const senderNumber = (
+                    msg.key.participantAlt ||
+                    msg.key.remoteJidAlt ||
+                    msg.key.participant ||
+                    msg.key.remoteJid ||
+                    "-"
+                )
+                    .replace("@s.whatsapp.net", "")
+                    .replace("@lid", "");
 
-            let type = "TEXT";
+                const isGroup = from.endsWith("@g.us");
 
-                if (msg.message.documentMessage)
-                    {
-                        type = "DOCU";
-                    }
-                    else if (msg.message.imageMessage)
-                    {
-                        type = "IMAGE";
-                    }
-                    else if (msg.message.videoMessage)
-                    {
-                        type = "VIDEO";
-                    }
-                    else if (msg.message.audioMessage)
-                    {
-                        type = "AUDIO";
-                    }
+                const mode = isGroup ? "GROUP" : "INDIV";
 
+                const receiverNumber = connectedNumber;
 
-            let text = "";
+                const messageId = msg.key.id || "-";
 
-            if (msg.message.conversation)
-            {
+                let type = "TEXT";
 
-                text =
-                    msg.message.conversation;
+                if (msg.message.documentMessage) {
+                    type = "DOCU";
+                } else if (msg.message.imageMessage) {
+                    type = "IMAGE";
+                } else if (msg.message.videoMessage) {
+                    type = "VIDEO";
+                } else if (msg.message.audioMessage) {
+                    type = "AUDIO";
+                }
 
-            }
-            else if (
-                msg.message.extendedTextMessage
-            )
-            {
+                let text = "";
 
-                text =
-                    msg.message.extendedTextMessage.text;
+                if (msg.message.conversation) {
 
-            }
-            else
-            {
+                    text = msg.message.conversation;
 
-                return;
+                } else if (msg.message.extendedTextMessage) {
 
-            }
-           
-             console.log(
-                "\n=============================="
-            );
+                    text = msg.message.extendedTextMessage.text;
 
-            console.log(
-                "NEW MESSAGE RECEIVED"
-            );
+                } else {
 
-            console.log(
-                "=============================="
-            );
+                    return;
 
-            console.log(
-                "FROM :",
-                from
-            );
+                }
 
-            console.log(
-                "NAME :",
-                senderNumber
-            );
+                console.log(
+                    "\n=============================="
+                );
 
-            console.log(
-                "TEXT :",
-                text
-            );
+                console.log("NEW MESSAGE RECEIVED");
+                console.log("==============================");
 
-           const parserPayload = {
-                key: text,
-                sender: senderNumber
-            };
+                console.log("FROM :", from);
+                console.log("NAME :", senderNumber);
+                console.log("TEXT :", text);
 
-           const parserResult =
-                 await parseMessage(parserPayload);
+                const parserPayload = {
+                    key: text,
+                    sender: senderNumber
+                };
 
-                 //---------------------------------------------------
-                // Parser Service Disabled
+                const parserResult =
+                    await parseMessage(parserPayload);
+
+                //---------------------------------------------------
+                // PARSER SERVICE DISABLED
                 //---------------------------------------------------
 
                 if (
                     !parserResult.success &&
                     parserResult.code === "SERVICE_DISABLED"
-                )
-                {
+                ) {
+
                     await sendToMobile(
                         senderNumber,
                         parserResult.error
@@ -476,7 +760,7 @@ async function startWhatsApp()
                 console.log(
                     "==============================\n"
                 );
-            
+
                 writeWhatsAppLog(
                     "IN",
                     mode,
@@ -487,105 +771,80 @@ async function startWhatsApp()
                     null,
                     parserResult
                 );
-        }
-        
-    );
 
+            }
+        );
+
+    } catch (err) {
+
+        startInProgress = false;
+
+        console.error(
+            "WhatsApp startup error:",
+            err.message
+        );
+
+        throw err;
+
+    }
 }
 
-//startWhatsApp();
-
-/******************************************************************
- * Send WhatsApp Group Message
- ******************************************************************/
+//-------------------------------------------------------
+// SEND WHATSAPP GROUP MESSAGE
+//-------------------------------------------------------
 
 async function sendGroupMessage(
     groupName,
     message,
     attachment = null
-)
-{
+) {
 
-    //-------------------------------------------------------
-    // WhatsApp Connected ?
-    //-------------------------------------------------------
-
-    if (!sock)
-    {
-
-        throw new Error(
-            "WhatsApp not connected."
-        );
-
+    if (!sock || !sock.user) {
+        throw new Error("WhatsApp not connected.");
     }
-//-------------------------------------------------------
-// Process Attachment
-//-------------------------------------------------------
 
-let file = null;
+    let file = null;
 
-if (attachment)
-{
-    console.log("Attachment Received :", attachment);
-
-    file = await processAttachment(attachment);
-}
-    //-------------------------------------------------------
-    // Search Group in Cache
-    //-------------------------------------------------------
-
-    let groupId =
-        groupCache[
-            groupName.toUpperCase()
-        ];
-
-    //-------------------------------------------------------
-    // Cache Miss
-    //-------------------------------------------------------
-
-    if (!groupId)
-    {
+    if (attachment) {
 
         console.log(
-            `⚠️ Group '${groupName}' not found in cache. Reloading...`
+            "Attachment Received:",
+            attachment
+        );
+
+        file = await processAttachment(attachment);
+
+    }
+
+    let groupId =
+        groupCache[groupName.toUpperCase()];
+
+    if (!groupId) {
+
+        console.log(
+            `Group '${groupName}' not found in cache. Reloading...`
         );
 
         await loadGroupCache();
 
-        //---------------------------------------------------
-        // Retry Search
-        //---------------------------------------------------
-
         groupId =
-            groupCache[
-                groupName.toUpperCase()
-            ];
+            groupCache[groupName.toUpperCase()];
 
-        if (!groupId)
-        {
+        if (!groupId) {
 
             throw new Error(
-                `Group Not Found : ${groupName}`
+                `Group Not Found: ${groupName}`
             );
 
         }
 
     }
 
-    //-------------------------------------------------------
-    // Send WhatsApp Message
-    //-------------------------------------------------------
+    let sentMessage = null;
 
-    //-------------------------------------------------------
-// Send Group Message
-//-------------------------------------------------------
+    if (file) {
 
-let sentMessage = null;
-
-if (file)
-{
-    sentMessage =
-        await sock.sendMessage(
+        sentMessage = await sock.sendMessage(
             groupId,
             {
                 document: file.buffer,
@@ -594,196 +853,115 @@ if (file)
                 caption: message
             }
         );
-}
-else
-{
-    sentMessage =
-        await sock.sendMessage(
+
+    } else {
+
+        sentMessage = await sock.sendMessage(
             groupId,
             {
                 text: message
             }
         );
-}
-//-------------------------------------------------------
-// Log Outgoing Group Message
-//-------------------------------------------------------
 
-writeWhatsAppLog(
-    "OUT",
-    "GROUP",
-    file ? "DOCU" : "TEXT",
-    connectedNumber,
-    groupName,
-    sentMessage?.key?.id,
-    file || null
-);
+    }
 
-    console.log(
-        `\n✅ WhatsApp Group Message Sent : ${groupName}\n`
+    writeWhatsAppLog(
+        "OUT",
+        "GROUP",
+        file ? "DOCU" : "TEXT",
+        connectedNumber,
+        groupName,
+        sentMessage?.key?.id,
+        file || null
     );
 
-    //-------------------------------------------------------
-    // Return Baileys Result
-    //-------------------------------------------------------
+    console.log(
+        `\nWhatsApp Group Message Sent: ${groupName}\n`
+    );
 
     return sentMessage;
-
 }
 
-/******************************************************************
- * Send WhatsApp to Mobile Number
- ******************************************************************/
+//-------------------------------------------------------
+// SEND WHATSAPP TO MOBILE NUMBER
+//-------------------------------------------------------
 
 async function sendToMobile(
     mobile,
     message,
     attachment = null
-)
-{
+) {
+
+    if (!sock || !sock.user) {
+        throw new Error("WhatsApp not connected.");
+    }
 
     let file = null;
-
     let sentMessage = null;
 
-    //-------------------------------------------------------
-    // Attachment
-    //-------------------------------------------------------
-
-    if (attachment)
-    {
+    if (attachment) {
 
         console.log(
-            "Attachment Received :",
+            "Attachment Received:",
             attachment
         );
 
-        file =
-            await processAttachment(
-                attachment
-            );
+        file = await processAttachment(attachment);
 
     }
 
-    //-------------------------------------------------------
-    // WhatsApp Connected ?
-    //-------------------------------------------------------
+    mobile = String(mobile).replace(/\D/g, "");
 
-    if (!sock)
-    {
-
-        throw new Error(
-            "WhatsApp not connected."
-        );
-
+    if (mobile.length === 10) {
+        mobile = "91" + mobile;
     }
-
-    //-------------------------------------------------------
-    // Normalize Mobile Number
-    //-------------------------------------------------------
-
-    mobile =
-        String(mobile)
-            .replace(/\D/g, "");
-
-    //-------------------------------------------------------
-    // Add India Country Code
-    //-------------------------------------------------------
-
-    if (mobile.length === 10)
-    {
-
-        mobile =
-            "91" + mobile;
-
-    }
-
-    //-------------------------------------------------------
-    // WhatsApp Chat ID
-    //-------------------------------------------------------
 
     const chatId =
         mobile + "@s.whatsapp.net";
 
-    //-------------------------------------------------------
-    // Send Attachment
-    //-------------------------------------------------------
+    if (file) {
 
-    if (file)
-    {
+        sentMessage = await sock.sendMessage(
+            chatId,
+            {
+                document: file.buffer,
+                mimetype: file.mimeType,
+                fileName: file.filename,
+                caption: message
+            }
+        );
 
-        sentMessage =
-            await sock.sendMessage(
+    } else {
 
-                chatId,
-
-                {
-
-                    document: file.buffer,
-
-                    mimetype: file.mimeType,
-
-                    fileName: file.filename,
-
-                    caption: message
-
-                }
-
-            );
+        sentMessage = await sock.sendMessage(
+            chatId,
+            {
+                text: message
+            }
+        );
 
     }
 
-    //-------------------------------------------------------
-    // Send Text
-    //-------------------------------------------------------
-
-    else
-    {
-
-        sentMessage =
-            await sock.sendMessage(
-
-                chatId,
-
-                {
-
-                    text: message
-
-                }
-
-            );
-
-    }
-//-------------------------------------------------------
-// Log Outgoing Message
-//-------------------------------------------------------
-
-writeWhatsAppLog(
-    "OUT",
-    "INDIV",
-    file ? "DOCU" : "TEXT",
-    connectedNumber,
-    mobile,
-    sentMessage?.key?.id,
-    file || null
-);
-    console.log(
-        `\n✅ WhatsApp Sent To : ${mobile}\n`
+    writeWhatsAppLog(
+        "OUT",
+        "INDIV",
+        file ? "DOCU" : "TEXT",
+        connectedNumber,
+        mobile,
+        sentMessage?.key?.id,
+        file || null
     );
 
-    //-------------------------------------------------------
-    // Return Baileys Message Object
-    //-------------------------------------------------------
+    console.log(
+        `\nWhatsApp Sent To: ${mobile}\n`
+    );
 
     return sentMessage;
-
 }
 
-
-
-/******************************************************************
- * EXPORTS
- ******************************************************************/
+//-------------------------------------------------------
+// EXPORTS
+//-------------------------------------------------------
 
 module.exports = {
 
@@ -794,3 +972,4 @@ module.exports = {
     sendToMobile
 
 };
+

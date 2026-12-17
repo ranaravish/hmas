@@ -38,13 +38,13 @@ const PUSH_URL =
 //-------------------------------------------------------
 //
 // Same apiKey already used for School server.
-// This will be used as HMAC secret for outgoing
+// This will be used as HMAS secret for outgoing
 // HMAS -> PHP communication.
 //
 //-------------------------------------------------------
 
 const SECRET_KEY =
-    "SCHOOL_5H8K2P9L7X4M1Q";
+    "SCHOOL_4KAHYEDYLBWZBEIJ";
 
 
 //-------------------------------------------------------

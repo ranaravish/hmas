@@ -1,0 +1,23 @@
+"id": "A001",
+    "name": "AMAS",
+    "description": "AMAS WhatsApp Automation Server",
+    "url": "http://localhost:3001/send",
+    "apiKey": "AMAS_8K4P7X2L9Q5M1R6N",
+    
+"id": "DPS_004",
+    "name": "DPS",
+    "description": "DPS WhatsApp Automation Server",
+    "url": "http://localhost:3004/send",
+    "apiKey": "SCHOOL_5H8K2P9L7X4M1Q",
+"id": "SC_002",
+    "name": "School",
+    "description": "School WhatsApp Automation Server",
+    "url": "http://localhost:3002/send",
+    "apiKey": "SCHOOL_5H8K2P9L7X4M1Q",
+
+"id": "DPS_004",
+    "name": "DPS",
+    "description": "DPS WhatsApp Automation Server",
+    "url": "http://localhost:3004/send",
+    "apiKey": "SCHOOL_5H8K2P9L7X4M1Q",
+

@@ -1,0 +1,22 @@
+{
+  "_fileInfo": {
+    "project": "HMAS - AMAS",
+    "file": "settings.json",
+    "version": "1.0.0",
+    "author": "Rana Ravish + Jarvis",
+    "createdDate": "2026-12-17",
+    "modifiedDate": "2026-12-17",
+    "purpose": "Configuration for HMAS Universal WhatsApp Server"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 3001,
+    "environment": "production"
+  },
+  "whatsapp": {
+    "groupName": "CC_Test"
+  },
+  "authentication": {
+    "maxAttempts": 10
+  }
+}

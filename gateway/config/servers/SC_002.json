@@ -1,13 +1,9 @@
 {
     "id": "SC_002",
-
-    "name": "School",
-
-    "description": "School WhatsApp Automation Server",
-
+    "name": "school_Saket_Test",
+    "description": "Saket_School_WhatsApp Automation Server",
     "url": "http://localhost:3002/send",
-
-    "apiKey": "SCHOOL_5H8K2P9L7X4M1Q",
+    "apiKey": "SCHOOL_4KAHYEDYLBWZBEIJ",
 
     "enabled": true,
 

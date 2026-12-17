@@ -18,53 +18,46 @@ PROCEDURE ==========================================================
 STEP 1 : Open Command Prompt
 
 
-STEP 2 : Start AMAS Server
+STEP 2 : Start School Server
 
 Open CMD-1
-
-node D:\Projects\hmas\servers\school\school_3002
-
-
+node Projects/HMAS/servers/School/school_server_3002
 Expected: - WhatsApp Connected - AMAS Server Listening on Port 3001
 
+
+Go to Step 4 Directly
+
+=================================================================
 STEP 3 : Start School WhatsApp Server
 
 Open CMD-2
-
 cd D:_WhatsApp_Server node server.js
-
 Expected: - WhatsApp Connected - School Server Listening on Port 3002
+===================================================================
 
 STEP 4 : Start Gateway
-
 Open CMD-3
-
-node D:\Projects\hmas\gateway\gateway.js
-
+node Projects/HMAS/gateway/gateway.js
 Expected: - Gateway Listening on Port 3000
 
-STEP 5 : Start ngrok
+STEP 5 : 
 
+for Start ngrok
 Open CMD-4
-
 ngrok http 3000
-
 Expected: Forwarding https://xxxxxxxx.ngrok-free.app
 
 Copy this URL and use it in Google Apps Script / PHP if required.
 
-Open CMD-5
+For Cloudflare
+CMD-5 
+hmas_tunnel
 
-cloudflared tunnel run hmas-test 
+https://hmas.hyperautomation.co.in
+Copy this URL and use it in Google Apps Script / PHP if required. 
+
 
 in PowerShell
-
-
-
-
-
-
-
 ========================================================== TESTING
 ==========================================================
 

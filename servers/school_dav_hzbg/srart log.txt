@@ -1,0 +1,1250 @@
+ravish@debian:~/Projects/HMAS/servers/school_dav_hzbg$ node dav_hzb_server_3004.js
+🚀 DAV_HZBG Whatsapp Gateway Started
+🌐 http://localhost:3004
+
+✅ Baileys 7.x loaded successfully.
+
+🚀 Starting WhatsApp...
+
+
+🌐 Fetching latest WhatsApp Web version...
+
+✅ WhatsApp Web Version: 2.3000.1059572155
+Version Status: Latest
+
+🔌 Initializing WhatsApp Socket...
+
+⏳ WhatsApp Connecting...
+
+✅ WhatsApp Connected Successfully: 918864053838
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 35
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1E914ED1819A34803B7224529F3035',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACD6096C26461552D12388EA1806A05D',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC0BA4BD2D66BEC451781354B00C205F',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACECA2C248E43C5E1DAA8ADB6EAE4725',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC0F713370BCC86E028238DCE8121C44',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACDEAD74F4D07B0A20BF7310FA69CC24',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE9F3EE9A6EF3DBF4EA3892D30660B0',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACDDA28AD2B15DEDAFF805E6A9AAB397',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB8C0C981BAD29C2043646ABFAA2B7B',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC8308D7B8A270E03CCF7A6842049C94',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACC10C0A5522D149EB13E47870E4FEB1',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC8AEF6FA5B614F14EC2FC394CF4043E',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1C98BB170E70156CE6DA3BC0CE3865',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC6CF90540B2FBCFFC01AEB336CF7C74',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC813C3118AE8362BD6C90FAA61E88BE',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACFE4CA862ABA6305F6A77FE65220FC3',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC18EABB7EBB9510AD846B77DCB4EDF9',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB9171D4D2DB37011CCD95393FAC803',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB44F57CFA7DBC44D2933A0929879DE',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC2120FA78EEE2EEFFAB74F2D448FC1A',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACFF78B048F96F8A56B4F8D0CF338C5A',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC7692F0DFDB39B745639E17D406422E',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACDB07B395EEB57036D9DF9D38E6B29B',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC6947BB369C8CDF0F5B3B71D7333D64',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC6947BB369C8CDF0F5B3B71D7333D64',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE4492B555769A23B7B1832EAFF97D4',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE4492B555769A23B7B1832EAFF97D4',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACF68F45DD5690840BD8F13DA477A0CA',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3A558EC48E7840539ED42D41B6E0968A',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'extendedTextMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3AF9BECE1D9740A7A7FE8EEC75659F3C',
+  messageType: [ 'extendedTextMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB4780E94DFD0184FF71615B516A740',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'extendedTextMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC7DD1ABF9E9AC9965BFD0EAAE5FBB35',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC13ED87BDDB5CD5BBE8DCCC6BCA5D49',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC10490338FDAE467528EBEDF34DEE23',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC4192C0C99DD9DDB6DC696A5421C98F',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 23
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB0C7D595E6F1DD834414E2F7834404',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACFE49477C4D12E214778E208CBD5656',
+  messageType: [ 'editedMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3d0f9203-228b-420c-a6fe-0a75150f2d95',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5609CA22AA9DE087CF90C6830D2B592',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A508A9BEBAA071FF47D9E0351B571C8A',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A51769A175C02F02BA4086C9F80600C5',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A52B688FF59A3F3CAD06D109804A0EB7',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5D4CCCC0B00535DA29E111CB8A71A0F',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A530762477C206CD849FFD7CC7EED437',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A59F701A8A65C63C63CE7FCEF1D60056',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A51609663C161DCC6E73D12CAC5356DB',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5BFC4D2631DCB9A136CA805E0D096F5',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A58D48479E63143A4101F470D07E4417',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5590335AFB0C8E19CC05FE76DD759C1',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A56FA39D78D5367ED006B53ED292538E',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5719E178AB113B28CFD0C68B48547BF',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5C428DB0B04C090FFE4014BDBAA8A1B',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A55A8F968E9394AB5BA1AC803B63D4D3',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A544ADDF5B9E04827448749F5983E32A',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A59B29B212325BC1351FF3E068CC2FF1',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5E868EEA689DDEE995D478548453480',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A5450E8A8F5FEDC4E609C494F9BBD4E4',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC073D167B42E8FC67F97532BE2AE1EE',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 14
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3AA3977490834ED8ABF7BBD194242CB0',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACC75EBBFFDEABD1D272CC0C7DB1609A',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC79A8A5BC11763111D686F7BFA5CC00',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9AA17C627D2B1A8A446A3F1F87D220',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACFEB7268EDD630998FD99AEAC5D70E4',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC7A777B54B30E0E12B23E1B363A05C8',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC45F7A24849CB05B8149C16A9F8ED81',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9998C8EE3FB7FDA9FA6B96990BE6E7',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3A39E28E0F424A48AC00343348D44FD9',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC46652E6DFBBD42CA91869DEE6E8095',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE20A3D1EA2B6A073946EDE53221E70',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC633A4A0E6DD55C19265791473D2B2A',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A527C0B74A5A2DF99309DE1CA24813E7',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACEBFE656D9A93368F7541D5A39E05A4',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 6
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC6155D8A8E05D2611DCF9CBF7AFDB60',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACEA731DB59F2664A55E075961F7F4FF',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'protocolMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC8DCAEB751C91EC42047B5475FB7A57',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1B375086BD793EE42C0C943C1E6707',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC21FB544A57102D7631CE0013C56DC5',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACA0998337698427B9BC4CECCEFEE4FE',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 19
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC3E9E64B29D55567012D3827B75F592',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC50A8B15C41F29453E0BA07FEC484AF',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC5EC2370FBD7C60A172D242A3E1272F',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACA341770458FFD5044EB2F54879CEBA',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9C860FBC3DC98F295A2876E5710E96',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE54B94D29CAB3A0D8D76E297219438',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC34C0752745F8181387E3B4BD531604',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1FC7745535459A02913DD9D58D6772',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACAE5E6666E10E5B11B9EDB5F3645CE3',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1FC7745535459A02913DD9D58D6772',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACAE5E6666E10E5B11B9EDB5F3645CE3',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1D93B1859BA1CA1636E996AA60E6F5',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB86B38A293B7DDD5807358FA2B3FF2',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC300771F0B7CEBA3417D0314744A867',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC4FDC58235E139A921E709A3E2CA7D2',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC343DAD2B9FC678BDACE3F129D0EB39',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC51DBB15C0797ADA9CAC8E05A626AA7',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC95F8897D10DFCA173A2A5F40E4BA28',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC69D2555C384C8C4097F48B1B386088',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 30
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB192B7B4E8A7DCF1FD0C5D05F7FC58',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC63EB1FAA10CB8D5145A5E5DE680A36',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACDA9BFCEC46C2460ED5589650915B53',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACA59C9B36126788844C4907941D003F',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1CBA0763B9661FDA7FBDBDE924122C',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC47C3A7B66C10450E53117CE2C04461',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC2887DF2F65773ADE518A5747A41D1A',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC86150C4D7BBAE7E0940200C8A092E6',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACE678EE6822C6BEE4A717C37B7D7830',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'extendedTextMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC51A15688ADA90E51261DA15CCD481C',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB192B7B4E8A7DCF1FD0C5D05F7FC58',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC63EB1FAA10CB8D5145A5E5DE680A36',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACDA9BFCEC46C2460ED5589650915B53',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACA59C9B36126788844C4907941D003F',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1CBA0763B9661FDA7FBDBDE924122C',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC47C3A7B66C10450E53117CE2C04461',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC2887DF2F65773ADE518A5747A41D1A',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC86150C4D7BBAE7E0940200C8A092E6',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9585B1A26BC4EE8651F6D7E98E6110',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC1B07C17DA4B47E17CB11A054057007',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC88C55547E3E056469AD1CE3DA9D9D5',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC50CA2FBB541DA7BF7FE6E14CC6ABD2',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACAAD04819AD7C2593E90AB72BEFBB23',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC7130E2428BBDE3DB4560EE7699134B',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC2C8869A41E4594B22BC4C015A69E6B',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC73C42C2147974102ECBBAE2BCA122B',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC918B1CD6FD989B04EDA319127A2711',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC5C67A7B57B30E3998EDC068133AB4D',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB0CE46A7C296FF74FB60',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB00535D647949F18BC9D',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 10
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363414057835439@g.us',
+  fromMe: false,
+  messageId: 'A59BFDC58FA34D3D847026067B4156AD',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363414057835439@g.us',
+  fromMe: false,
+  messageId: 'A592618A931944364C8AC8F65A71F1B5',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'A581BFB21884B0A486B39E77798E4FBB',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB05F11961CBB8C84B437',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3A54B1D7C650491D9029BDCC2ECDEC2E',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'imageMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: '3AD9562FC5AE483F9F0CDD3F035B3CA2',
+  messageType: [ 'extendedTextMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363417731161864@g.us',
+  fromMe: false,
+  messageId: '3025599203',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363207459902664@g.us',
+  fromMe: false,
+  messageId: 'ACD63E215B27D7D0847E393B7E6C21A7',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'reactionMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363207459902664@g.us',
+  fromMe: false,
+  messageId: 'ACC4CD944CE2507931F0E0B9D513F7FB',
+  messageType: [ 'reactionMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '24897942233338@lid',
+  fromMe: false,
+  messageId: '3EB0843EB927446C683755',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 12
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3AE622E58EF5E6E3B39A',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '24897942233338@lid',
+  fromMe: false,
+  messageId: '3EB0D5280A52D737B1CCE4',
+  messageType: [ 'documentMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB08482C55DB2555DD26F',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '24897942233338@lid',
+  fromMe: false,
+  messageId: '3EB0689BAA9F8F8C177F95',
+  messageType: [ 'documentMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3AA686311EF65912D951',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3A0BDC33B309E9018B4A',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB0A9B02C8CE5CD8F2869',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB0B39024B61840AB9EDF',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '272155535228999@lid',
+  fromMe: false,
+  messageId: '3EB06B1A70E789E2CBD857',
+  messageType: [ 'conversation', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACF93D0418655F0DD6ED2AB122E4FF69',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'videoMessage'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC6AD275F42FD33B1282D939E5A53EA0',
+  messageType: [ 'messageContextInfo', 'associatedChildMessage' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC5437905A834DBDFD92AFCC78E32AA7',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'protocolMessage'
+  ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 11
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC31E579BD8AC497D0361812D80F5812',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC31E579BD8AC497D0361812D80F5812',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACC2F51D315AE10A4F54AD10D2F6D5CD',
+  messageType: [ 'videoMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9BEE0678AF644E62E382C704F3F28F',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC9BEE0678AF644E62E382C704F3F28F',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC33D75163C1EF49DD37488671B27B34',
+  messageType: []
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'AC33D75163C1EF49DD37488671B27B34',
+  messageType: [ 'protocolMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363424033472840@g.us',
+  fromMe: false,
+  messageId: 'A53521FABCDB291BD082577B38F73475',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'conversation'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363406228294159@g.us',
+  fromMe: false,
+  messageId: 'A5DB63003EF1325DC6A3D8660BC90C05',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'messageContextInfo',
+    'conversation'
+  ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363424033472840@g.us',
+  fromMe: false,
+  messageId: 'A58604CCC973C7929631A51D1C97012F',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+📨 MESSAGE DETAILS: {
+  remoteJid: '120363406228294159@g.us',
+  fromMe: false,
+  messageId: 'A5B0F8F78196CF182E8293B1FF15ECF8',
+  messageType: [ 'imageMessage', 'messageContextInfo' ]
+}
+✅ Group Cache Loaded (179 Groups)
+
+
+📩 MESSAGES UPSERT EVENT
+Event Type: notify
+Message Count: 1
+📨 MESSAGE DETAILS: {
+  remoteJid: 'status@broadcast',
+  fromMe: false,
+  messageId: 'ACB0C7D595E6F1DD834414E2F7834404',
+  messageType: [
+    'senderKeyDistributionMessage',
+    'videoMessage',
+    'messageContextInfo'
+  ]
+}
+Non-text message received (VIDEO) from 919934308820
+
+✅ WhatsApp Sent To: 919204040424
+
+✅ Startup notification sent: 9204040424
+
+📩 MESSAGES UPSERT EVENT
+Event Type: append
+Message Count: 1
+📨 MESSAGE DETAILS: {
+  remoteJid: '919204040424@s.whatsapp.net',
+  fromMe: true,
+  messageId: '3EB0FE99A4845239908A7F',
+  messageType: [ 'extendedTextMessage', 'messageContextInfo' ]
+}
+
+📩 MESSAGES UPSERT EVENT
+Event Type: notify
+Message Count: 1
+📨 MESSAGE DETAILS: {
+  remoteJid: '214890132312256@lid',
+  fromMe: true,
+  messageId: 'AC78800996BA29F42B66D269F1A06DF4',
+  messageType: [ 'protocolMessage' ]
+}
+
+
